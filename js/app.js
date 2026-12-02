@@ -141,16 +141,14 @@
     const h = car.hotspots.find(x => x.id === id); if (!h || busy) return;
     busy = true; activeRoom = h; state = 'room';
     stage.classList.remove('shown'); stage.classList.add('room');
-    flash(); await wait(160);
     vRoom.classList.add('on');
     let ok = true; vRoom.onerror = () => ok = false;
     vRoom.src = h.clip;
-    await wait(80);
     await new Promise(res => {
       vRoom.onended = res;
-      vRoom.onerror = () => setTimeout(res, 900);   // no media yet: simulate
+      vRoom.onerror = () => res();   // no media yet: show details straight away
       vRoom.currentTime = 0;
-      vRoom.play().catch(() => setTimeout(res, 900));
+      vRoom.play().catch(() => res());
     });
     vRoom.pause();
     $('#pTag').textContent = h.label;
@@ -164,7 +162,6 @@
     if (state !== 'room' || busy) return;
     busy = true; stage.classList.remove('shown');
     await playReverse(vRoom, !vRoom.error && vRoom.readyState > 1);
-    flash(); await wait(160);
     vRoom.classList.remove('on'); stage.classList.remove('room');
     state = 'xray'; activeRoom = null; busy = false;
   }
