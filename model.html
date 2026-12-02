@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BYD: Model details (concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/model.css">
+</head>
+<body class="model-page">
+
+<header class="nav solid" id="nav">
+  <a class="mark" href="index.html" id="mark">BYD</a>
+  <nav id="navLinks"></nav>
+  <a class="btn btn-sm" href="#drive">Book a test drive <i>→</i></a>
+</header>
+<div class="concept-tag">Unofficial concept · Precious Nwachukwu</div>
+
+<!-- sticky chapter bar -->
+<div class="subnav" id="subnav">
+  <a class="back" href="index.html#models">← All models</a>
+  <b id="subName"></b>
+  <nav id="chapterNav"></nav>
+  <a class="btn btn-sm" href="#drive">Test drive <i>→</i></a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="mhero" id="overview">
+  <video id="heroVideo" muted loop playsinline autoplay preload="auto"></video>
+  <div class="mhero-img" id="heroImg"></div>
+  <div class="mhero-shade"></div>
+  <div class="mhero-body">
+    <p class="eyebrow" id="mTag"></p>
+    <h1 id="mName"></h1>
+    <p class="mlead" id="mSub"></p>
+    <div class="mhero-cta" hidden>
+      <a class="btn" href="#drive">Book a test drive <i>→</i></a>
+      <button class="btn btn-ghost" id="soundBtn" hidden>Sound on</button>
+    </div>
+  </div>
+  <div class="mstats" id="mStats"></div>
+  <a class="scroll-cue" href="#ch0" aria-label="Scroll">Scroll</a>
+</section>
+
+<main id="chapters"></main>
+
+<!-- other models -->
+<section class="band" id="others">
+  <div class="wrap">
+    <p class="eyebrow rv">Keep exploring</p>
+    <h2 class="big rv">More from <em>BYD.</em></h2>
+    <div class="cards" id="otherCards"></div>
+  </div>
+</section>
+
+<!-- closing banner -->
+<section class="mbanner" id="banner">
+  <div class="mbanner-img" id="bannerImg"></div>
+  <div class="mbanner-shade"></div>
+  <div class="wrap mbanner-body">
+    <h2 class="big rv" id="bannerTitle"></h2>
+    <a class="btn rv" href="#drive">Test drive <i>→</i></a>
+  </div>
+</section>
+
+<section class="band cta" id="drive">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow rv">Test drive</p>
+      <h2 class="big rv">Feel it <em>move.</em></h2>
+      <p class="lead rv">Tell us where you are and which model. A specialist will confirm a slot.</p>
+    </div>
+    <form class="form rv" id="form" novalidate>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Model<select name="model" id="modelSelect"></select></label>
+      <label>City<input name="city" autocomplete="address-level2"></label>
+      <button class="btn" type="submit">Request test drive <i>→</i></button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-top">
+    <h2 class="foot-line">Making every mile<br><em>worth remembering.</em></h2>
+    <a class="btn" href="#drive">Book a test drive <i>→</i></a>
+  </div>
+  <div class="wrap foot-grid">
+    <div class="foot-news">
+      <h4>Stay in the loop</h4>
+      <p>New arrivals, private drive days and service offers. No spam.</p>
+      <form class="news" onsubmit="event.preventDefault();this.querySelector('input').value='';this.querySelector('button').textContent='Subscribed ✓'">
+        <input type="email" placeholder="Your email" aria-label="Email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+    <div class="foot-col"><h4>Models</h4><a href="index.html#models">All models</a><a href="model.html?car=shark6">Shark 6</a><a href="model.html?car=songplus">Song Plus DM-i</a></div>
+    <div class="foot-col"><h4>Owners</h4><a href="#">Service booking</a><a href="#">Warranty</a><a href="#">Finance</a><a href="#">Customer care</a></div>
+    <div class="foot-col"><h4>Visit</h4><a href="index.html#dealers">Showrooms</a><a href="#drive">Test drive</a><a href="#">Careers</a><a href="#">Contact</a></div>
+    <div class="foot-col"><h4>Social</h4><a href="#">Instagram</a><a href="#">X</a><a href="#">YouTube</a><a href="#">LinkedIn</a></div>
+  </div>
+  <div class="wrap legal">
+    <span>Privacy & Legal · Cookies · Data Privacy</span>
+    <span>Unofficial concept redesign by Precious Nwachukwu. Not an official BYD website. Images and specs © BYD.</span>
+  </div>
+  <div class="giant" aria-hidden="true">BYD</div>
+</footer>
+
+<div class="mcta-bar"><span id="barName"></span><a class="btn btn-sm" href="#drive">Test drive <i>→</i></a></div>
+
+<script src="js/config.js"></script>
+<script src="js/model.js"></script>
+</body>
+</html>
