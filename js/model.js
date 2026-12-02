@@ -50,12 +50,12 @@
     const head = `<div class="wrap ch-head"><div><span class="num rv">${n} · ${c.nav}</span><h2 class="big rv">${c.title}</h2></div>${c.text ? `<p class="lead rv">${c.text}</p>` : '<div></div>'}</div>`;
     let body = '';
     if (c.type === 'features') {
-      body = `<div class="h-scroll">${(c.features || car.features || []).map(f => `<article class="fcard rv">${f.img ? `<img src="${f.img}" alt="" loading="lazy" draggable="false" onerror="this.remove()">` : ''}<p class="eyebrow">${f.tag}</p><h3>${f.title}</h3></article>`).join('')}</div>`;
+      body = `<div class="wrap arrows"><button data-dir="-1" aria-label="Previous">←</button><button data-dir="1" aria-label="Next">→</button></div><div class="h-scroll">${(c.features || car.features || []).map(f => `<article class="fcard rv">${f.img ? `<img src="${f.img}" alt="" loading="lazy" draggable="false" onerror="this.remove()">` : ''}<p class="eyebrow">${f.tag}</p><h3>${f.title}</h3></article>`).join('')}</div>`;
     } else {
       const pins = (c.pins || []).map((p, k) => `<button class="pin${k === 0 ? ' on' : ''}" data-k="${k}" style="left:${p.x}%;top:${p.y}%" aria-label="${p.title}"><i></i></button>`).join('');
       const card = (c.pins || []).length ? `<div class="pin-card"><small></small><b></b><p></p><div class="dots">${c.pins.map((_, k) => `<i data-k="${k}" class="${k === 0 ? 'on' : ''}"></i>`).join('')}</div></div>` : '';
       const pts = (c.points || []).length ? `<div class="wrap points">${c.points.map(p => `<div class="point rv"><b>${p.t}</b><p>${p.d}</p></div>`).join('')}</div>` : '';
-      body = `<div class="wrap-wide"><div class="stage-m rv"><div class="frame"><img src="${c.img}" alt="${c.title}" loading="lazy">${pins}</div>${card}</div></div>${pts}`;
+      body = `<div class="wrap-wide${c.ratio ? ' sq' : ''}"><div class="stage-m rv"${c.ratio ? ` style="--ar:${c.ratio}"` : ''}><div class="frame"><img src="${c.img}" alt="${c.title}" loading="lazy">${pins}</div>${card}</div></div>${pts}`;
     }
     return `<section class="chapter" id="ch${i}" data-nav="${c.nav}">${head}${body}</section>`;
   }).join('');
@@ -80,6 +80,18 @@
     // gentle auto-advance until the user touches it
     let auto = setInterval(() => { k = (k + 1) % pins.length; show(k); }, 5200);
     sec.addEventListener('pointerdown', () => clearInterval(auto), { once: true });
+  });
+
+  // feature carousels: arrows + mouse drag
+  $$('.chapter').forEach(sec => {
+    const fe = $('.h-scroll', sec); if (!fe) return;
+    const step = () => (fe.querySelector('.fcard')?.offsetWidth || 400) + 20;
+    $$('.arrows button', sec).forEach(b => b.addEventListener('click', () => fe.scrollBy({ left: step() * +b.dataset.dir, behavior: 'smooth' })));
+    let drag = null;
+    fe.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') drag = { x: e.clientX, s: fe.scrollLeft }; });
+    addEventListener('pointermove', e => { if (drag) { fe.style.scrollSnapType = 'none'; fe.scrollLeft = drag.s - (e.clientX - drag.x); } });
+    addEventListener('pointerup', () => { if (drag) { drag = null; fe.style.scrollSnapType = ''; } });
+    fe.addEventListener('dragstart', e => e.preventDefault());
   });
 
   // chapter nav
